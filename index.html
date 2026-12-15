@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevChallenges · Mohamed Ali Labib Oulhaj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000;height:100%}p,h1,h2,h3,ul,ol{margin:0}
+:root {
+  --ink: #0B0814;
+  --ink-2: #17112A;
+  --ink-3: #241A3E;
+  --line: #33265A;
+  --paper: #F3EEFF;
+  --fire: #9B4DFF;
+  --fire-soft: #C4A1FF;
+  --water: #D452E6;
+  --water-soft: #F0A6F5;
+  --muted-dark: #B7AACF;
+  --muted-light: #B7AACF;
+  --on-accent: #120A20;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--paper); }
+section { padding: 128px; background: linear-gradient(140deg, #0B0814 0%, #150C27 60%, #1E0F38 100%); color: var(--paper); }
+section.dark { background: linear-gradient(160deg, #07050E 0%, #0F0A1E 55%, #24104A 100%); }
+section.paged { padding: 128px 128px 160px; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--paper); }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.02; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.08; margin-bottom: 40px; }
+h3 { font-size: 36px; font-weight: 700; line-height: 1.15; margin-bottom: 10px; }
+p { font-size: 28px; line-height: 1.45; }
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--fire-soft); margin-bottom: 18px; }
+.eyebrow.w { color: var(--water-soft); }
+.lead { font-size: 36px; line-height: 1.35; color: var(--muted-light); }
+.body { color: var(--muted-light); }
+.small { font-size: 24px; color: var(--muted-light); }
+.hl { color: var(--fire-soft); }
+.hlw { color: var(--water-soft); }
+
+/* Peu de pàgina */
+.pgn { position: absolute; left: 128px; top: 952px; width: 1664px; font-size: 24px; color: var(--muted-light); display: flex; justify-content: space-between; }
+
+/* Columnes */
+.split { display: flex; gap: 72px; align-items: center; }
+.split .col { flex: 1; }
+.shot { border-radius: 24px; border: 2px solid #3A2A66; box-shadow: 0 30px 80px rgba(155, 77, 255, 0.35); object-fit: cover; }
+.phone { border-radius: 40px; border: 10px solid #000000; object-fit: cover; box-shadow: 0 30px 70px rgba(155, 77, 255, 0.40); }
+
+/* Targetes */
+.cards { display: flex; gap: 32px; }
+.card { flex: 1; background: rgba(36, 26, 62, 0.75); border: 1px solid var(--line); border-radius: 28px; padding: 40px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+.card .body { font-size: 26px; }
+.card .ic { width: 64px; height: 64px; color: var(--fire-soft); margin-bottom: 24px; }
+.card.w .ic { color: var(--water-soft); }
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 80px; font-weight: 700; line-height: 1; color: var(--fire-soft); margin-bottom: 14px; }
+.card.w .num { color: var(--water-soft); }
+
+/* Comprovacions */
+.checks { display: flex; flex-direction: column; gap: 20px; }
+.chk { display: flex; gap: 22px; align-items: center; }
+.chk x-icon { width: 44px; height: 44px; color: var(--fire-soft); flex: none; }
+.chk.w x-icon { color: var(--water-soft); }
+.chk p { font-size: 30px; }
+
+/* Píndoles */
+.pills { display: flex; flex-wrap: wrap; gap: 14px; }
+.pill { font-size: 24px; font-weight: 600; padding: 10px 24px; border-radius: 999px; background: var(--ink-3); color: var(--paper); border: 1px solid var(--line); }
+.pill.f { background: #9B4DFF; color: #FFFFFF; border-color: #9B4DFF; }
+.pill.w { background: #D452E6; color: #120A20; border-color: #D452E6; }
+.pill.e { background: #C4A1FF; color: #120A20; border-color: #C4A1FF; }
+.pill.a { background: #6D5BFF; color: #FFFFFF; border-color: #6D5BFF; }
+
+/* Cites de prompts */
+.quote { background: var(--ink-3); border: 1px solid var(--line); border-radius: 28px; padding: 36px 44px; }
+.quote p { font-size: 30px; color: var(--paper); font-style: italic; }
+.quote .who { font-style: normal; font-size: 24px; color: var(--fire-soft); font-weight: 600; margin-bottom: 10px; }
+
+/* Taula */
+table { font-size: 26px; width: 100%; color: var(--paper); }
+th { background: #9B4DFF; color: #FFFFFF; text-align: left; }
+
+/* Diagrama */
+.node { background: rgba(36, 26, 62, 0.85); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+.node.f { background: #9B4DFF; border-color: #9B4DFF; }
+.node.f h3, .node.f p { color: #FFFFFF; }
+
+/* ---------- Moviment ---------- */
+.rise { animation: rise 700ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+.pop { animation: pop 650ms cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes pop { from { opacity: 0; transform: scale(0.8); } }
+.from-right { animation: fromRight 900ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes fromRight { from { opacity: 0; transform: translateX(120px) rotate(4deg); } }
+.from-left { animation: fromLeft 900ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes fromLeft { from { opacity: 0; transform: translateX(-120px); } }
+.float { animation: float 5s ease-in-out infinite alternate; }
+.float2 { animation: float2 6s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(-18px); } to { transform: translateY(18px); } }
+@keyframes float2 { from { transform: translate(14px, 16px); } to { transform: translate(-14px, -16px); } }
+.glow { animation: glow 3s ease-in-out infinite alternate; }
+@keyframes glow { from { box-shadow: 0 0 10px rgba(155, 77, 255, 0.2); } to { box-shadow: 0 0 70px rgba(155, 77, 255, 0.75); } }
+
+/* Revelat amb clic */
+.fragment { opacity: 0.12; transform: translateY(24px); transition: opacity 500ms ease, transform 500ms ease; }
+.fragment.visible { opacity: 1; transform: translateY(0); }
+
+
+section{width:1920px;height:1080px;position:relative;overflow:hidden}
+x-icon{display:inline-block}
+x-icon svg{width:100%;height:100%;display:block}
+x-shape{display:block}
+x-shape[kind=ellipse]{border-radius:50%}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+x-shape[kind=arrow-left]{clip-path:polygon(100% 30%,40% 30%,40% 0,0 50%,40% 100%,40% 70%,100% 70%)}
+video{background:#000;object-fit:contain}
+
+
+body{overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;transform:translate(-50%,-50%) scale(var(--s,1))}
+#deck section{position:absolute;inset:0;display:none}
+#deck section.activa{display:block}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;opacity:.0;transition:opacity .25s;z-index:20}
+body:hover #ui,#ui:focus-within{opacity:.9}
+#ui button{font:600 16px 'Inter',Arial,sans-serif;background:rgba(20,10,40,.85);color:#F3EEFF;border:1px solid #6d5bff;border-radius:10px;padding:8px 14px;cursor:pointer}
+#ui button:hover{background:#9B4DFF}
+#ui .pos{color:#F3EEFF;font:600 15px 'Inter',Arial,sans-serif;background:rgba(20,10,40,.85);padding:8px 12px;border-radius:10px;min-width:70px;text-align:center}
+#notes{position:fixed;left:0;right:0;bottom:56px;max-height:34vh;overflow:auto;background:rgba(11,8,20,.94);color:#F3EEFF;font:400 clamp(15px,1.7vw,22px)/1.5 'Inter',Arial,sans-serif;padding:16px 8vw;z-index:19;border-top:2px solid #9B4DFF}
+#ajuda{position:fixed;top:10px;right:12px;color:#B7AACF;font:400 13px 'Inter',Arial,sans-serif;z-index:20;opacity:.0;transition:opacity .25s}
+body:hover #ajuda{opacity:.8}
+</style></head>
+<body>
+<div id="deck">
+<section id="s-0" data-i="0" lang="ca" class="dark">
+<div class="float2" style="position:absolute; left:1180px; top:140px; width:220px; height:160px;"><div class="pop" style="--i:3; width:220px; height:160px;"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="160" viewBox="0 0 220 160" aria-label="Claus de codi"><g fill="none" stroke="#9B4DFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M70 15C35 15 50 70 20 80C50 90 35 145 70 145"/><path d="M150 15C185 15 170 70 200 80C170 90 185 145 150 145"/></g></svg></div></div>
+<div class="float" style="position:absolute; left:1480px; top:150px; width:300px; height:160px;"><div class="pop" style="--i:4; width:300px; height:160px;"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="160" viewBox="0 0 300 160" aria-label="Codi: claudàtors i barra"><g fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><polyline points="100,20 30,80 100,140" stroke="#C4A1FF"/><line x1="178" y1="10" x2="122" y2="150" stroke="#D452E6"/><polyline points="200,20 270,80 200,140" stroke="#9B4DFF"/></g></svg></div></div>
+<div class="float2" style="position:absolute; left:1190px; top:380px; width:520px; height:340px;"><div class="pop" style="--i:1; width:520px; height:340px;"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="340" viewBox="0 0 520 340" aria-label="Mando de videojuego"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B57BFF"/><stop offset="1" stop-color="#5B21B6"/></linearGradient></defs><path d="M130 40H390C440 40 470 70 490 130L513 250C523 300 488 330 448 320C418 312 405 290 390 270L360 232H160L130 270C115 290 102 312 72 320C32 330 -3 300 7 250L30 130C50 70 80 40 130 40Z" fill="url(#g)" stroke="#E7D6FF" stroke-width="6" stroke-linejoin="round"/><path d="M142 82h24v30h30v24h-30v30h-24v-30h-30v-24h30z" fill="#0B0814"/><circle cx="388" cy="96" r="21" fill="#D452E6" stroke="#0B0814" stroke-width="4"/><circle cx="436" cy="128" r="21" fill="#F0A6F5" stroke="#0B0814" stroke-width="4"/><circle cx="388" cy="160" r="21" fill="#C4A1FF" stroke="#0B0814" stroke-width="4"/><circle cx="340" cy="128" r="21" fill="#8E6BFF" stroke="#0B0814" stroke-width="4"/><circle cx="215" cy="192" r="30" fill="#0B0814"/><circle cx="215" cy="192" r="16" fill="#33265A"/><circle cx="305" cy="192" r="30" fill="#0B0814"/><circle cx="305" cy="192" r="16" fill="#33265A"/><path d="M150 60H370" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/></svg></div></div>
+<div class="float" style="position:absolute; left:1620px; top:730px; width:140px; height:171px;"><div class="pop" style="--i:6; width:140px; height:171px;"><svg xmlns="http://www.w3.org/2000/svg" width="140" height="171" viewBox="0 0 180 220" aria-label="Gemma"><polygon points="30,60 90,10 90,60" fill="#C4A1FF"/><polygon points="90,10 150,60 90,60" fill="#9B4DFF"/><polygon points="30,60 90,60 90,210" fill="#7A33E0"/><polygon points="90,60 150,60 90,210" fill="#5B21B6"/><polygon points="90,10 150,60 90,210 30,60" fill="none" stroke="#F3EEFF" stroke-width="5" stroke-linejoin="round"/><polygon points="52,60 70,34 78,60" fill="#FFFFFF" fill-opacity="0.45"/></svg></div></div>
+<div class="float" style="position:absolute; left:1200px; top:780px; width:160px; height:120px;"><div class="pop" style="--i:7; width:160px; height:120px;"><svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" aria-label="Cor de píxels"><rect x="20" y="0" width="20" height="20" fill="#D452E6"/><rect x="40" y="0" width="20" height="20" fill="#D452E6"/><rect x="100" y="0" width="20" height="20" fill="#D452E6"/><rect x="120" y="0" width="20" height="20" fill="#D452E6"/><rect x="0" y="20" width="20" height="20" fill="#D452E6"/><rect x="20" y="20" width="20" height="20" fill="#D452E6"/><rect x="40" y="20" width="20" height="20" fill="#D452E6"/><rect x="60" y="20" width="20" height="20" fill="#D452E6"/><rect x="80" y="20" width="20" height="20" fill="#D452E6"/><rect x="100" y="20" width="20" height="20" fill="#D452E6"/><rect x="120" y="20" width="20" height="20" fill="#D452E6"/><rect x="140" y="20" width="20" height="20" fill="#D452E6"/><rect x="0" y="40" width="20" height="20" fill="#D452E6"/><rect x="20" y="40" width="20" height="20" fill="#D452E6"/><rect x="40" y="40" width="20" height="20" fill="#D452E6"/><rect x="60" y="40" width="20" height="20" fill="#D452E6"/><rect x="80" y="40" width="20" height="20" fill="#D452E6"/><rect x="100" y="40" width="20" height="20" fill="#D452E6"/><rect x="120" y="40" width="20" height="20" fill="#D452E6"/><rect x="140" y="40" width="20" height="20" fill="#D452E6"/><rect x="20" y="60" width="20" height="20" fill="#D452E6"/><rect x="40" y="60" width="20" height="20" fill="#D452E6"/><rect x="60" y="60" width="20" height="20" fill="#D452E6"/><rect x="80" y="60" width="20" height="20" fill="#D452E6"/><rect x="100" y="60" width="20" height="20" fill="#D452E6"/><rect x="120" y="60" width="20" height="20" fill="#D452E6"/><rect x="40" y="80" width="20" height="20" fill="#D452E6"/><rect x="60" y="80" width="20" height="20" fill="#D452E6"/><rect x="80" y="80" width="20" height="20" fill="#D452E6"/><rect x="100" y="80" width="20" height="20" fill="#D452E6"/><rect x="60" y="100" width="20" height="20" fill="#D452E6"/><rect x="80" y="100" width="20" height="20" fill="#D452E6"/></svg></div></div>
+<div class="float" style="position:absolute; left:1440px; top:330px; width:22px; height:22px;"><div class="pop" style="--i:8; width:22px; height:22px; background:#F0A6F5; border-radius:4px;"></div></div>
+<div class="float2" style="position:absolute; left:1760px; top:340px; width:16px; height:16px;"><div class="pop" style="--i:9; width:16px; height:16px; background:#C4A1FF; border-radius:4px;"></div></div>
+<div class="float" style="position:absolute; left:1130px; top:330px; width:18px; height:18px;"><div class="pop" style="--i:10; width:18px; height:18px; background:#9B4DFF; border-radius:4px;"></div></div>
+<div class="float2" style="position:absolute; left:1500px; top:800px; width:20px; height:20px;"><div class="pop" style="--i:11; width:20px; height:20px; background:#6D5BFF; border-radius:4px;"></div></div>
+<div style="display:flex; flex-direction:column; justify-content:flex-end; height:824px; width:980px;">
+<p class="eyebrow rise">DAM · Institut Baix Camp · 2026</p>
+<h1 class="rise" style="--i:1;">Tres reptes, <span class="hl">un</span> <span class="hlw">camí</span></h1>
+<p class="lead rise" style="--i:2; margin-top:32px;">Portafolis, llista de la compra compartida i un joc multijugador creat amb IA</p>
+<p class="rise" style="--i:3; margin-top:56px; font-size:30px; font-weight:600;">Mohamed Ali Labib Oulhaj</p>
+</div>
+
+</section>
+<section id="s-1" data-i="1" lang="ca" class="">
+<p class="eyebrow rise">El pla</p>
+<h2 class="rise" style="--i:1;">10 minuts, tres reptes</h2>
+<div class="cards" style="margin-top:24px;">
+<div class="card pop" style="--i:2; flex:1.5;">
+<p class="num">01</p>
+<h3>Portafolis</h3>
+<p class="body">El meu CV en una web amb filtres</p>
+<p class="small" style="margin-top:24px; font-weight:600;">~1,5 min</p>
+</div>
+<div class="card w pop" style="--i:3; flex:2.5;">
+<p class="num">02</p>
+<h3>CompraLista</h3>
+<p class="body">App Android de llista de la compra compartida</p>
+<p class="small" style="margin-top:24px; font-weight:600;">~2,5 min + vídeo</p>
+</div>
+<div class="card pop glow" style="--i:4; flex:6; background:#0B0814;">
+<p class="num" style="color:#C4A1FF;">03</p>
+<h3 style="color:#F3EEFF;">Elemental Rush</h3>
+<p class="body" style="color:#B7AACF;">Joc multijugador desenvolupat amb agents d'IA: la idea, els prompts, els errors i què n'he après</p>
+<p class="small" style="margin-top:24px; font-weight:600; color:#C4A1FF;">~6 min + vídeo · el plat fort</p>
+</div>
+</div>
+
+</section>
+<section id="s-2" data-i="2" lang="ca" class="">
+<div class="split" style="height:824px;">
+<div class="col" style="flex:0.85;">
+<p class="eyebrow rise">DevChallenge 1 · Portafolis</p>
+<h2 class="rise" style="--i:1;">Un CV que es pot explorar</h2>
+<div class="checks">
+<div class="chk rise" style="--i:2;"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p>Dades personals i contacte</p></div>
+<div class="chk rise" style="--i:3;"><x-icon name="Tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></x-icon><p>Habilitats amb nivells</p></div>
+<div class="chk rise" style="--i:4;"><x-icon name="Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></x-icon><p>12 projectes reals</p></div>
+<div class="chk rise" style="--i:5;"><x-icon name="GraduationCap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></x-icon><p>Formació, certificats i idiomes</p></div>
+<div class="chk rise" style="--i:6;"><x-icon name="Globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></x-icon><p>Publicat a GitHub Pages</p></div>
+</div>
+</div>
+<div class="col">
+<img class="shot from-right" style="--i:2; width:940px; height:588px;" src="assets/portafolis-portada.jpg" alt="Portada del portafolis amb el nom, la foto de perfil i les xifres">
+</div>
+</div>
+
+</section>
+<section id="s-3" data-i="3" lang="ca" class="">
+<p class="eyebrow rise">DevChallenge 1 · Experiència</p>
+<h2 class="rise" style="--i:1;">Trobar un projecte en dos clics</h2>
+<div class="split" style="align-items:flex-start;">
+<div class="col" style="flex:1.25;">
+<img class="shot from-left" style="--i:2; width:880px; height:550px;" src="assets/portafolis-filtres.jpg" alt="Secció de projectes filtrada per Mòbil, amb els xips d'àrea i tecnologia">
+</div>
+<div class="col" style="display:flex; flex-direction:column; gap:18px;">
+<div class="card pop" style="--i:3; padding:14px 32px;"><h3 style="font-size:32px; margin-bottom:4px;">Per àrea</h3><p class="body" style="font-size:24px;">Web, Mòbil, Jocs, Backend, Java, Sistemes, amb el recompte a cada botó</p></div>
+<div class="card w pop" style="--i:4; padding:14px 32px;"><h3 style="font-size:32px; margin-bottom:4px;">Per tecnologia i text</h3><p class="body" style="font-size:24px;">Filtres combinables i cerca que ressalta la paraula trobada</p></div>
+<div class="card pop" style="--i:5; padding:14px 32px;"><h3 style="font-size:32px; margin-bottom:4px;">Es pot compartir</h3><p class="body" style="font-size:24px;">El filtre queda a l'adreça: ?area=mobil</p></div>
+</div>
+</div>
+
+</section>
+<section id="s-4" data-i="4" lang="ca" class="dark">
+<div class="split" style="height:824px;">
+<div class="col" style="flex:0.55; display:flex; justify-content:center;">
+<img class="phone from-left float" style="width:360px; height:800px;" src="assets/app-llista.jpg" alt="Llista Sopar d'Amics compartida per Anna Serra, amb categories, productes i un completat">
+</div>
+<div class="col">
+<p class="eyebrow w rise">DevChallenge 2 · CompraLista</p>
+<h2 class="rise" style="--i:1;">Una llista, diverses persones</h2>
+<div class="checks">
+<div class="chk rise" style="--i:2;"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p>Cada usuari té les seves llistes i les que li comparteixen</p></div>
+<div class="chk rise" style="--i:3;"><x-icon name="Key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></x-icon><p>Es comparteix amb un codi: CL-8A92B</p></div>
+<div class="chk rise" style="--i:4;"><x-icon name="Wrench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></x-icon><p>Tothom pot crear, editar i esborrar categories i productes</p></div>
+<div class="chk rise" style="--i:5;"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></x-icon><p>Marcar com a comprat no l'esborra</p></div>
+<div class="chk rise" style="--i:6;"><x-icon name="Warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></x-icon><p>Nom obligatori a categories i productes</p></div>
+</div>
+</div>
+</div>
+
+</section>
+<section id="s-5" data-i="5" lang="ca" class="">
+<p class="eyebrow w rise">DevChallenge 2 · Característiques extra</p>
+<h2 class="rise" style="--i:1; margin-bottom:28px;">Tres extres per a la nota màxima</h2>
+<div style="display:flex; gap:64px; justify-content:center;">
+<div class="pop" style="--i:2; display:flex; flex-direction:column; align-items:center; gap:24px; width:420px;">
+<img class="phone" style="width:200px; height:445px;" src="assets/app-classificacio.jpg" alt="Diàleg Nou Producte: en escriure Formatge apareix Classificació automàtica: Làctics">
+<p style="font-size:28px; font-weight:600; text-align:center;">Classificació automàtica<br><span class="hlw">«llet» → Làctics</span></p>
+</div>
+<div class="pop" style="--i:3; display:flex; flex-direction:column; align-items:center; gap:24px; width:420px;">
+<img class="phone" style="width:200px; height:445px;" src="assets/app-cataleg.jpg" alt="Catàleg de productes habituals amb icones i botó per afegir">
+<p style="font-size:28px; font-weight:600; text-align:center;">Catàleg amb icones<br><span class="hlw">afegir amb un toc</span></p>
+</div>
+<div class="pop" style="--i:4; display:flex; flex-direction:column; align-items:center; gap:24px; width:420px;">
+<img class="phone" style="width:200px; height:445px;" src="assets/app-categoria.jpg" alt="Diàleg Nova Categoria amb icones i colors">
+<p style="font-size:28px; font-weight:600; text-align:center;">Etiquetes i colors<br><span class="hlw">#Bonpreu · #Urgent</span></p>
+</div>
+</div>
+
+</section>
+<section id="s-6" data-i="6" lang="ca" class="">
+<p class="eyebrow w rise">DevChallenge 2 · Per dins</p>
+<h2 class="rise" style="--i:1;">Funciona sense internet i se sincronitza</h2>
+<div style="display:flex; align-items:center; gap:28px; margin-top:16px;">
+<div class="node pop" style="--i:2; width:310px;"><h3>Pantalla</h3><p class="body" style="font-size:24px;">Kotlin + Jetpack Compose</p></div>
+<x-shape kind="arrow-right" class="pop" style="--i:3; width:80px; height:40px; background:#D452E6;"></x-shape>
+<div class="node pop" style="--i:4; width:310px;"><h3>Repositori</h3><p class="body" style="font-size:24px;">L'únic punt que llegeix i escriu</p></div>
+<x-shape kind="arrow-right" class="pop" style="--i:5; width:80px; height:40px; background:#D452E6;"></x-shape>
+<div class="node pop" style="--i:6; width:310px;"><h3>Room</h3><p class="body" style="font-size:24px;">Base de dades local al mòbil</p></div>
+<x-shape kind="arrow-right" class="pop" style="--i:7; width:80px; height:40px; background:#D452E6;"></x-shape>
+<div class="node pop" style="--i:8; width:310px; background:#D452E6;"><h3 style="color:#120A20;">Firestore</h3><p style="font-size:24px; color:#120A20;">Núvol per compartir entre mòbils</p></div>
+</div>
+<div class="cards" style="margin-top:56px;">
+<div class="card rise" style="--i:9;"><h3>3 perfils per provar-ho</h3><p class="body">Marc, Anna i Joan: canvies de perfil i veus només les teves llistes i les compartides</p></div>
+<div class="card w rise" style="--i:10;"><h3>Entrega</h3><p class="body">APK per descarregar a GitHub Releases i vídeo de demostració</p></div>
+</div>
+
+</section>
+<section id="s-7" data-i="7" lang="ca" class="">
+<p class="eyebrow w rise">Demostració · DevChallenge 2</p>
+<div style="display:flex; justify-content:space-between; align-items:flex-end;">
+<h2 class="rise" style="--i:1;">CompraLista en acció</h2>
+<p class="small rise" style="--i:2; margin-bottom:44px;">Clica el vídeo per reproduir-lo · 4:05 · amb so</p>
+</div>
+<div style="display:flex; justify-content:center;">
+<video class="shot pop" style="--i:3; width:1056px; height:594px; object-fit:cover;" src="assets/demo-compralista.mp4" poster="assets/portada-video-compralista.jpg" controls preload="metadata" playsinline aria-label="Vídeo de demostració de CompraLista: llistes, productes, categories i compartir amb un codi"></video>
+</div>
+
+</section>
+<section id="s-8" data-i="8" lang="ca" class="dark">
+<div class="float" style="position:absolute; left:1000px; top:260px; width:800px; height:500px;">
+<img class="shot from-right" style="position:absolute; left:0; top:0; width:800px; height:500px;" src="assets/joc-partida.jpg" alt="Partida d'Elemental Rush al tema Volcà, amb Brasa i Gota recollint gemmes">
+</div>
+<div class="float2" style="position:absolute; left:1540px; top:128px; width:220px; height:117px;"><div class="pop" style="--i:3; width:220px; height:117px;"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="117" viewBox="0 0 300 160" aria-label="Codi: claudàtors i barra"><g fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><polyline points="100,20 30,80 100,140" stroke="#C4A1FF"/><line x1="178" y1="10" x2="122" y2="150" stroke="#D452E6"/><polyline points="200,20 270,80 200,140" stroke="#9B4DFF"/></g></svg></div></div>
+<div class="float" style="position:absolute; left:1020px; top:790px; width:250px; height:163px;"><div class="pop" style="--i:4; width:250px; height:163px;"><svg xmlns="http://www.w3.org/2000/svg" width="250" height="163" viewBox="0 0 520 340" aria-label="Mando de videojuego"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B57BFF"/><stop offset="1" stop-color="#5B21B6"/></linearGradient></defs><path d="M130 40H390C440 40 470 70 490 130L513 250C523 300 488 330 448 320C418 312 405 290 390 270L360 232H160L130 270C115 290 102 312 72 320C32 330 -3 300 7 250L30 130C50 70 80 40 130 40Z" fill="url(#g)" stroke="#E7D6FF" stroke-width="6" stroke-linejoin="round"/><path d="M142 82h24v30h30v24h-30v30h-24v-30h-30v-24h30z" fill="#0B0814"/><circle cx="388" cy="96" r="21" fill="#D452E6" stroke="#0B0814" stroke-width="4"/><circle cx="436" cy="128" r="21" fill="#F0A6F5" stroke="#0B0814" stroke-width="4"/><circle cx="388" cy="160" r="21" fill="#C4A1FF" stroke="#0B0814" stroke-width="4"/><circle cx="340" cy="128" r="21" fill="#8E6BFF" stroke="#0B0814" stroke-width="4"/><circle cx="215" cy="192" r="30" fill="#0B0814"/><circle cx="215" cy="192" r="16" fill="#33265A"/><circle cx="305" cy="192" r="30" fill="#0B0814"/><circle cx="305" cy="192" r="16" fill="#33265A"/><path d="M150 60H370" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/></svg></div></div>
+<div class="float2" style="position:absolute; left:1660px; top:780px; width:120px; height:147px;"><div class="pop" style="--i:5; width:120px; height:147px;"><svg xmlns="http://www.w3.org/2000/svg" width="120" height="147" viewBox="0 0 180 220" aria-label="Gemma"><polygon points="30,60 90,10 90,60" fill="#C4A1FF"/><polygon points="90,10 150,60 90,60" fill="#9B4DFF"/><polygon points="30,60 90,60 90,210" fill="#7A33E0"/><polygon points="90,60 150,60 90,210" fill="#5B21B6"/><polygon points="90,10 150,60 90,210 30,60" fill="none" stroke="#F3EEFF" stroke-width="5" stroke-linejoin="round"/><polygon points="52,60 70,34 78,60" fill="#FFFFFF" fill-opacity="0.45"/></svg></div></div>
+<div class="float" style="position:absolute; left:1010px; top:190px; width:20px; height:20px;"><div class="pop" style="--i:6; width:20px; height:20px; background:#F0A6F5; border-radius:4px;"></div></div>
+<div class="float2" style="position:absolute; left:1380px; top:800px; width:18px; height:18px;"><div class="pop" style="--i:7; width:18px; height:18px; background:#C4A1FF; border-radius:4px;"></div></div>
+<div style="display:flex; flex-direction:column; justify-content:center; height:824px; width:780px;">
+<p class="eyebrow rise">DevChallenge 3</p>
+<img class="pop" style="--i:1; width:700px; height:542px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip d'Elemental Rush: Brasa, la gemma dels quatre elements i Gota">
+<div class="pills rise" style="--i:3; margin-top:24px;">
+<p class="pill f">Brasa · foc</p><p class="pill w">Gota · aigua</p><p class="pill e">Roca · terra</p><p class="pill a">Brisa · aire</p>
+</div>
+</div>
+
+</section>
+<section id="s-9" data-i="9" lang="ca" class="">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">Per què aquest joc</p>
+<h2 class="rise" style="--i:1;">Vaig triar un joc amb el qual vaig créixer</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+<div class="card pop" style="--i:2; display:flex; gap:28px; align-items:flex-start;"><x-icon name="Star" class="ic" style="flex:none; margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></x-icon><div><h3>Nostàlgia</h3><p class="body">Els jocs de foc i aigua dels portals de jocs com Friv: hi jugava amb amics al mateix teclat</p></div></div>
+<div class="card w pop" style="--i:3; display:flex; gap:28px; align-items:flex-start;"><x-icon name="CheckCircle" class="ic" style="flex:none; margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></x-icon><div><h3>Encaixa amb l'enunciat</h3><p class="body">Diversos jugadors, mapa aleatori i un objectiu: recollir gemmes, com les 15 monedes d'or</p></div></div>
+<div class="card w pop" style="--i:4; display:flex; gap:28px; align-items:flex-start;"><x-icon name="Lightning" class="ic" style="flex:none; margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></x-icon><div><h3>S'entén en 5 segons</h3><p class="body">Moure, saltar i recollir: és exactament un hyper-casual</p></div></div>
+<div class="card pop" style="--i:5; display:flex; gap:28px; align-items:flex-start;"><x-icon name="Code" class="ic" style="flex:none; margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></x-icon><div><h3>Un bon repte per a la IA</h3><p class="body">Física de plataformes i temps real en xarxa: no és un CRUD, la IA s'hi havia d'esforçar</p></div></div>
+</div>
+
+</section>
+<section id="s-10" data-i="10" lang="ca" class="">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">Com es juga</p>
+<h2 class="rise" style="--i:1;">Una partida en 5 passos</h2>
+<div style="display:flex; align-items:stretch; gap:12px;">
+<div class="card pop" style="--i:2; padding:32px 26px;"><x-icon name="Home" class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></x-icon><h3 style="font-size:30px;">Crea la sala</h3><p class="body" style="font-size:24px;">Tu ets el màster</p></div>
+<x-shape kind="arrow-right" class="pop" style="--i:3; width:44px; height:30px; background:#9B4DFF; align-self:center; flex:none;"></x-shape>
+<div class="card w pop" style="--i:3; padding:32px 26px;"><x-icon name="Key" class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></x-icon><h3 style="font-size:30px;">Passa el codi</h3><p class="body" style="font-size:24px;">4 lletres per entrar</p></div>
+<x-shape kind="arrow-right" class="pop" style="--i:4; width:44px; height:30px; background:#9B4DFF; align-self:center; flex:none;"></x-shape>
+<div class="card pop" style="--i:4; padding:32px 26px;"><x-icon name="Play" class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></x-icon><h3 style="font-size:30px;">Comença</h3><p class="body" style="font-size:24px;">Tries regles i dificultat</p></div>
+<x-shape kind="arrow-right" class="pop" style="--i:5; width:44px; height:30px; background:#9B4DFF; align-self:center; flex:none;"></x-shape>
+<div class="card w pop" style="--i:5; padding:32px 26px;"><x-icon name="Star" class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></x-icon><h3 style="font-size:30px;">Recull gemmes</h3><p class="body" style="font-size:24px;">Evita el verí i les punxes</p></div>
+<x-shape kind="arrow-right" class="pop" style="--i:6; width:44px; height:30px; background:#9B4DFF; align-self:center; flex:none;"></x-shape>
+<div class="card pop" style="--i:6; padding:32px 26px;"><x-icon name="Verified" class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></x-icon><h3 style="font-size:30px;">Guanya</h3><p class="body" style="font-size:24px;">El primer a l'objectiu</p></div>
+</div>
+<p class="small rise" style="--i:7; margin-top:44px; margin-bottom:14px; font-weight:600; letter-spacing:2px; text-transform:uppercase;">Controls</p>
+<div class="cards rise" style="--i:8; gap:24px;">
+<div class="card" style="padding:22px 30px;"><p class="small">Moure</p><p style="font-size:34px; font-weight:700;" class="hl">← →  ·  A D</p></div>
+<div class="card" style="padding:22px 30px;"><p class="small">Saltar</p><p style="font-size:34px; font-weight:700;" class="hlw">↑  ·  W</p></div>
+<div class="card" style="padding:22px 30px;"><p class="small">Baixar</p><p style="font-size:34px; font-weight:700;" class="hl">↓  ·  S</p></div>
+<div class="card" style="padding:22px 30px;"><p class="small">Mode local</p><p style="font-size:34px; font-weight:700;" class="hlw">2 jugadors, 1 teclat</p></div>
+</div>
+
+</section>
+<section id="s-11" data-i="11" lang="ca" class="dark">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">Demostració · DevChallenge 3</p>
+<div style="display:flex; justify-content:space-between; align-items:flex-end;">
+<h2 class="rise" style="--i:1;">Una partida real, dos ordinadors</h2>
+<p class="small rise" style="--i:2; margin-bottom:44px; margin-right:200px;">Clica el vídeo · 0:32 · amb so</p>
+</div>
+<video class="shot pop" style="--i:3; width:1664px; height:572px; object-fit:cover;" src="assets/demo-elemental-rush.mp4" poster="assets/portada-video-elemental-rush.jpg" controls preload="metadata" playsinline aria-label="Vídeo d'una partida d'Elemental Rush amb dos jugadors en navegadors diferents"></video>
+
+</section>
+<section id="s-12" data-i="12" lang="ca" class="dark">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">Tecnologia</p>
+<h2 class="rise" style="--i:1;">Només dues llibreries</h2>
+<div class="cards" style="gap:24px;">
+<div class="card pop" style="--i:2; padding:22px 28px;"><x-icon name="Lightning" class="ic" style="margin-bottom:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></x-icon><h3 style="font-size:36px;">Node.js</h3><p class="pill" style="margin:6px 0 10px; align-self:flex-start; display:inline-block;">Servidor</p><p class="body" style="font-size:24px;">Fa córrer el joc i la física a 60 ticks per segon</p></div>
+<div class="card w pop" style="--i:3; padding:22px 28px;"><x-icon name="Globe" class="ic" style="margin-bottom:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></x-icon><h3 style="font-size:36px;">Express 4</h3><p class="pill w" style="margin:6px 0 10px; display:inline-block;">Llibreria npm</p><p class="body" style="font-size:24px;">Serveix la web i l'API REST: /api/sales/:codi</p></div>
+<div class="card pop" style="--i:4; padding:22px 28px;"><x-icon name="Chat" class="ic" style="margin-bottom:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></x-icon><h3 style="font-size:36px;">Socket.IO 4</h3><p class="pill f" style="margin:6px 0 10px; display:inline-block;">Llibreria npm</p><p class="body" style="font-size:24px;">WebSockets: tecles cap al servidor, estat cap als jugadors</p></div>
+<div class="card w pop" style="--i:5; padding:22px 28px;"><x-icon name="Activity" class="ic" style="margin-bottom:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></x-icon><h3 style="font-size:36px;">Canvas 2D</h3><p class="pill e" style="margin:6px 0 10px; display:inline-block;">Del navegador</p><p class="body" style="font-size:24px;">Tots els gràfics dibuixats amb codi: cap imatge</p></div>
+</div>
+<div class="node rise" style="--i:7; margin-top:16px; display:flex; gap:24px; align-items:center; padding:22px 32px;">
+<x-icon name="Lightbulb" style="width:56px; height:56px; color:#C4A1FF; flex:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></x-icon>
+<div>
+<p style="font-size:28px; font-weight:600;">Per què així? JavaScript al servidor i al navegador: el mapa i les regles són el mateix codi als dos llocs.</p>
+<p class="small" style="margin-top:8px;">Eines: Git · Claude Code · Python + ReportLab per al document tècnic</p>
+</div>
+</div>
+
+</section>
+<section id="s-13" data-i="13" lang="ca" class="dark">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">Com està fet</p>
+<h2 class="rise" style="--i:1;">Un servidor que mana, jugadors que només envien tecles</h2>
+<div style="display:flex; align-items:center; gap:28px; margin-top:8px;">
+<div style="display:flex; flex-direction:column; gap:20px; width:330px;">
+<div class="node pop" style="--i:2; padding:22px 28px;"><h3 style="font-size:30px; margin:0;">🔥 Jugador 1</h3><p class="small">navegador · màster</p></div>
+<div class="node pop" style="--i:3; padding:22px 28px;"><h3 style="font-size:30px; margin:0;">💧 Jugador 2</h3><p class="small">un altre ordinador</p></div>
+<div class="node pop" style="--i:4; padding:22px 28px;"><h3 style="font-size:30px; margin:0;">Jugador 3 i 4</h3><p class="small">fins a 4</p></div>
+</div>
+<div class="rise" style="--i:5; display:flex; flex-direction:column; align-items:center; gap:14px; width:250px;">
+<p style="font-size:24px; color:#C4A1FF; font-weight:600;">tecles →</p>
+<x-shape kind="arrow-right" style="width:200px; height:44px; background:#9B4DFF;"></x-shape>
+<x-shape kind="arrow-left" style="width:200px; height:44px; background:#D452E6;"></x-shape>
+<p style="font-size:24px; color:#F0A6F5; font-weight:600;">← estat 30/s</p>
+<p class="small" style="text-align:center;">WebSockets<br>Socket.IO</p>
+</div>
+<div class="node f pop glow" style="--i:6; width:460px; padding:36px;">
+<h3 style="font-size:40px;">Servidor Node.js</h3>
+<p style="font-size:26px;">Física, col·lisions i guanyador a 60 ticks/s. Ningú pot fer trampes.</p>
+</div>
+<x-shape kind="arrow-right" class="pop" style="--i:7; width:90px; height:44px; background:#B7AACF;"></x-shape>
+<div class="node pop" style="--i:8; width:420px;">
+<h3 style="font-size:32px;">API REST</h3>
+<p style="font-size:24px; color:#F3EEFF;">GET /api/sales/:codi</p>
+<p class="small">→ marcador i guanyador</p>
+<p style="font-size:24px; color:#F3EEFF; margin-top:10px;">GET /api/partides</p>
+<p class="small">→ historial guardat</p>
+</div>
+</div>
+
+</section>
+<section id="s-14" data-i="14" lang="ca" class="">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">Les eines i el primer prompt</p>
+<h2 class="rise" style="--i:1;">L'agent programava, jo dirigia</h2>
+<div class="split" style="align-items:flex-start; gap:56px;">
+<div class="col" style="flex:0.8; display:flex; flex-direction:column; gap:18px;">
+<div class="card pop" style="--i:2; padding:18px 28px; display:flex; gap:24px; align-items:center;"><x-icon name="Code" class="ic" style="flex:none; margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></x-icon><div><h3 style="font-size:30px; margin-bottom:2px;">Claude Code</h3><p class="body" style="font-size:24px;">Agent a l'app d'escriptori, model Claude Opus</p></div></div>
+<div class="card w pop" style="--i:3; padding:18px 28px; display:flex; gap:24px; align-items:center;"><x-icon name="Globe" class="ic" style="flex:none; margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></x-icon><div><h3 style="font-size:30px; margin-bottom:2px;">Navegador integrat</h3><p class="body" style="font-size:24px;">L'agent provava el joc amb 2 pestanyes</p></div></div>
+<div class="card pop" style="--i:4; padding:18px 28px; display:flex; gap:24px; align-items:center;"><x-icon name="Lock" class="ic" style="flex:none; margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon><div><h3 style="font-size:30px; margin-bottom:2px;">Git</h3><p class="body" style="font-size:24px;">Un commit per iteració, per si calia tirar enrere</p></div></div>
+</div>
+<div class="col" style="display:flex; flex-direction:column; gap:16px;">
+<div class="quote from-right" style="--i:3;">
+<p class="who">Prompt inicial</p>
+<p>«Crea’m un joc com aquest [imatge d’un joc de foc i aigua], posa-ho tot a l’escriptori com a joc Friv» + l’enunciat sencer</p>
+</div>
+<div class="checks" style="gap:14px;">
+<div class="chk rise" style="--i:5;"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></x-icon><p>Una imatge de referència com a idea visual</p></div>
+<div class="chk rise" style="--i:6;"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></x-icon><p>L’enunciat complet, perquè tingués tots els requisits</p></div>
+<div class="chk rise" style="--i:7;"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></x-icon><p>Un resultat concret: llest per jugar amb doble clic</p></div>
+</div>
+</div>
+</div>
+
+</section>
+<section id="s-15" data-i="15" lang="ca" class="dark">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">Pas a pas</p>
+<h2 class="rise" style="--i:1;">Quatre prompts, quatre versions</h2>
+<div class="cards" style="gap:24px;">
+<div class="card pop" style="--i:2; padding:32px;">
+<p class="num">1</p>
+<h3 style="font-size:32px;">MVP en xarxa</h3>
+<p class="body" style="font-size:24px; font-style:italic;">«Crea’m un joc com aquest… + l’enunciat»</p>
+<p style="font-size:24px; margin-top:16px;">Sales amb codi, Socket.IO, API i historial</p>
+</div>
+<div class="card w fragment" style="padding:32px;">
+<p class="num">2</p>
+<h3 style="font-size:32px;">Local i gràfics</h3>
+<p class="body" style="font-size:24px; font-style:italic;">«Que es pugui jugar amb WASD i fletxes, millora gràfics i mapes»</p>
+<p style="font-size:24px; margin-top:16px;">4 temes, ascensors, molles, plataformes mòbils</p>
+</div>
+<div class="card fragment" style="padding:32px;">
+<p class="num">3</p>
+<h3 style="font-size:32px;">Terra, aire i dificultat</h3>
+<p class="body" style="font-size:24px; font-style:italic;">«Per al jugador 3 i 4 crea terra i aire i posa dificultats»</p>
+<p style="font-size:24px; margin-top:16px;">Roca i Brisa, 4 nivells, punxes</p>
+</div>
+<div class="card w fragment" style="padding:32px;">
+<p class="num">4</p>
+<h3 style="font-size:32px;">Documentació</h3>
+<p class="body" style="font-size:24px; font-style:italic;">«Fes un document tècnic en PDF»</p>
+<p style="font-size:24px; margin-top:16px;">Tecnologies, protocol, API i accessibilitat</p>
+</div>
+</div>
+
+</section>
+<section id="s-16" data-i="16" lang="ca" class="">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">No tot va sortir bé a la primera</p>
+<h2 class="rise" style="--i:1;">Errors i com es van arreglar</h2>
+<div class="rise" style="--i:2;">
+<table style="font-size:28px;">
+<tr><th style="width:34%;">Problema</th><th style="width:30%;">Com es va veure</th><th style="width:36%;">Solució</th></tr>
+<tr><td><b>Gairebé no hi havia basses</b></td><td>L’agent va imprimir el mapa en ASCII</td><td>Menys marge al voltant de les sortides</td></tr>
+<tr><td><b>La IP de la sala no funcionava</b></td><td>Sortia 192.168.56.1 (VirtualBox)</td><td>Filtrar adaptadors virtuals</td></tr>
+<tr><td><b>La dificultat no canviava res</b></td><td>Va mesurar 200 mapes per nivell</td><td>Més espai per a trampes als nivells difícils</td></tr>
+<tr><td><b>Es veia la versió vella</b></td><td>Un servidor antic ocupava el port 3000</td><td>Detectar-lo amb netstat i aturar-lo</td></tr>
+</table>
+</div>
+<div class="quote pop" style="--i:4; margin-top:40px; background:#9B4DFF;">
+<p style="color:#FFFFFF; font-style:normal; font-weight:600;">La IA no sempre encerta, però sí que sap comprovar: mesurar, imprimir i provar abans de dir «ja està».</p>
+</div>
+
+</section>
+<section id="s-17" data-i="17" lang="ca" class="">
+<img class="logo-corner" style="position:absolute; left:1650px; top:30px; width:156px; height:121px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip Elemental Rush">
+<p class="eyebrow rise">Què he après</p>
+<h2 class="rise" style="--i:1;">Investigar, no només copiar</h2>
+<div class="cards">
+<div class="card pop" style="--i:2;">
+<h3>Ho vaig investigar</h3>
+<div class="pills" style="margin-top:16px;">
+<p class="pill">WebSockets vs HTTP</p><p class="pill">Servidor autoritatiu</p><p class="pill">Interpolació</p><p class="pill">Game loop a 60 Hz</p>
+</div>
+</div>
+<div class="card w pop" style="--i:3;">
+<h3>Ho vaig acceptar</h3>
+<div class="pills" style="margin-top:16px;">
+<p class="pill">Generador de mapes</p><p class="pill">Dibuix amb Canvas</p><p class="pill">Física de plataformes</p><p class="pill">Document PDF</p>
+</div>
+</div>
+</div>
+<div style="display:flex; gap:32px; margin-top:40px;">
+<div class="chk rise" style="--i:4; flex:1;"><x-icon name="ThumbsUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></x-icon><p><b>Bé:</b> rapidesa i proves automàtiques</p></div>
+<div class="chk rise" style="--i:5; flex:1;"><x-icon name="Wrench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></x-icon><p><b>A corregir:</b> el que només veus jugant</p></div>
+<div class="chk rise" style="--i:6; flex:1;"><x-icon name="Lightbulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></x-icon><p><b>Après:</b> la IA és un company, no un substitut</p></div>
+</div>
+
+</section>
+<section id="s-18" data-i="18" lang="ca" class="dark">
+<p class="eyebrow rise">Per al professorat</p>
+<h2 class="rise" style="--i:1;">On trobar cada repte</h2>
+<div class="split" style="align-items:flex-start; gap:56px;">
+<div class="col" style="flex:1; display:flex; flex-direction:column; gap:18px;">
+<div class="card pop" style="--i:2; padding:20px 30px;">
+<h3 style="font-size:30px; margin-bottom:4px;">1 · Portafolis</h3>
+<p style="font-size:26px; font-weight:600;" class="hl">ali-labib-oul.github.io/portfolio</p>
+<p class="small" style="font-size:22px;">Allotjat a GitHub Pages · codi a github.com/Ali-Labib-oul/portfolio</p>
+</div>
+<div class="card w pop" style="--i:3; padding:20px 30px;">
+<h3 style="font-size:30px; margin-bottom:4px;">2 · CompraLista (APK)</h3>
+<p style="font-size:26px; font-weight:600;" class="hlw">github.com/Ali-Labib-oul/compralista/releases</p>
+<p class="small" style="font-size:22px;">APK a GitHub Releases · codi i vídeo al mateix repositori</p>
+</div>
+<div class="card pop" style="--i:4; padding:20px 30px;">
+<h3 style="font-size:30px; margin-bottom:4px;">3 · Elemental Rush (joc en línia)</h3>
+<p style="font-size:26px; font-weight:600;" class="hl">elemental-rush.onrender.com</p>
+<p class="small" style="font-size:22px;">Allotjat a Render (pla gratuït) · codi a github.com/Ali-Labib-oul/elemental-rush</p>
+</div>
+</div>
+<div style="width:400px; display:flex; flex-direction:column; align-items:center; gap:18px;">
+<img class="pop" style="--i:5; width:340px; height:340px; border-radius:28px; object-fit:contain;" src="assets/qr-joc.png" alt="Codi QR que obre el joc Elemental Rush en línia">
+<p class="rise" style="--i:6; font-size:30px; font-weight:700; text-align:center;">Escaneja i juga</p>
+<p class="small rise" style="--i:7; text-align:center; font-size:22px;">Al mòbil: si no surt la palanca, marca «Estic jugant des del mòbil» i gira’l en horitzontal.</p>
+</div>
+</div>
+
+</section>
+<section id="s-19" data-i="19" lang="ca" class="dark">
+<img class="pop float2" style="position:absolute; left:1180px; top:140px; width:520px; height:402px; object-fit:contain;" src="assets/logo-elemental-rush.png" alt="Logotip d'Elemental Rush">
+<div class="float" style="position:absolute; left:1190px; top:640px; width:300px; height:160px;"><div class="pop" style="--i:3; width:300px; height:160px;"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="160" viewBox="0 0 300 160" aria-label="Codi: claudàtors i barra"><g fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><polyline points="100,20 30,80 100,140" stroke="#C4A1FF"/><line x1="178" y1="10" x2="122" y2="150" stroke="#D452E6"/><polyline points="200,20 270,80 200,140" stroke="#9B4DFF"/></g></svg></div></div>
+<div class="float2" style="position:absolute; left:1580px; top:620px; width:180px; height:220px;"><div class="pop" style="--i:4; width:180px; height:220px;"><svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" aria-label="Gemma"><polygon points="30,60 90,10 90,60" fill="#C4A1FF"/><polygon points="90,10 150,60 90,60" fill="#9B4DFF"/><polygon points="30,60 90,60 90,210" fill="#7A33E0"/><polygon points="90,60 150,60 90,210" fill="#5B21B6"/><polygon points="90,10 150,60 90,210 30,60" fill="none" stroke="#F3EEFF" stroke-width="5" stroke-linejoin="round"/><polygon points="52,60 70,34 78,60" fill="#FFFFFF" fill-opacity="0.45"/></svg></div></div>
+<div class="float" style="position:absolute; left:1250px; top:830px; width:120px; height:90px;"><div class="pop" style="--i:5; width:120px; height:90px;"><svg xmlns="http://www.w3.org/2000/svg" width="120" height="90" viewBox="0 0 160 120" aria-label="Cor de píxels"><rect x="20" y="0" width="20" height="20" fill="#D452E6"/><rect x="40" y="0" width="20" height="20" fill="#D452E6"/><rect x="100" y="0" width="20" height="20" fill="#D452E6"/><rect x="120" y="0" width="20" height="20" fill="#D452E6"/><rect x="0" y="20" width="20" height="20" fill="#D452E6"/><rect x="20" y="20" width="20" height="20" fill="#D452E6"/><rect x="40" y="20" width="20" height="20" fill="#D452E6"/><rect x="60" y="20" width="20" height="20" fill="#D452E6"/><rect x="80" y="20" width="20" height="20" fill="#D452E6"/><rect x="100" y="20" width="20" height="20" fill="#D452E6"/><rect x="120" y="20" width="20" height="20" fill="#D452E6"/><rect x="140" y="20" width="20" height="20" fill="#D452E6"/><rect x="0" y="40" width="20" height="20" fill="#D452E6"/><rect x="20" y="40" width="20" height="20" fill="#D452E6"/><rect x="40" y="40" width="20" height="20" fill="#D452E6"/><rect x="60" y="40" width="20" height="20" fill="#D452E6"/><rect x="80" y="40" width="20" height="20" fill="#D452E6"/><rect x="100" y="40" width="20" height="20" fill="#D452E6"/><rect x="120" y="40" width="20" height="20" fill="#D452E6"/><rect x="140" y="40" width="20" height="20" fill="#D452E6"/><rect x="20" y="60" width="20" height="20" fill="#D452E6"/><rect x="40" y="60" width="20" height="20" fill="#D452E6"/><rect x="60" y="60" width="20" height="20" fill="#D452E6"/><rect x="80" y="60" width="20" height="20" fill="#D452E6"/><rect x="100" y="60" width="20" height="20" fill="#D452E6"/><rect x="120" y="60" width="20" height="20" fill="#D452E6"/><rect x="40" y="80" width="20" height="20" fill="#D452E6"/><rect x="60" y="80" width="20" height="20" fill="#D452E6"/><rect x="80" y="80" width="20" height="20" fill="#D452E6"/><rect x="100" y="80" width="20" height="20" fill="#D452E6"/><rect x="60" y="100" width="20" height="20" fill="#D452E6"/><rect x="80" y="100" width="20" height="20" fill="#D452E6"/></svg></div></div>
+<div class="float" style="position:absolute; left:1730px; top:230px; width:18px; height:18px;"><div class="pop" style="--i:6; width:18px; height:18px; background:#F0A6F5; border-radius:4px;"></div></div>
+<div class="float2" style="position:absolute; left:1150px; top:560px; width:16px; height:16px;"><div class="pop" style="--i:7; width:16px; height:16px; background:#C4A1FF; border-radius:4px;"></div></div>
+<div style="display:flex; flex-direction:column; justify-content:center; height:824px; width:1000px;">
+<p class="eyebrow rise">Gràcies</p>
+<h1 class="rise" style="--i:1; font-size:120px;">Juguem una <span class="hl">partida</span>?</h1>
+<p class="lead rise" style="--i:2; margin-top:20px;">Entreu a l’adreça, escriviu el codi de la sala i a recollir gemmes</p>
+<div class="checks rise" style="--i:3; margin-top:28px;">
+<div class="chk"><x-icon name="Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></x-icon><p>github.com/Ali-Labib-oul · codi, vídeos i APK</p></div>
+<div class="chk"><x-icon name="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></x-icon><p>Juga ara: elemental-rush.onrender.com</p></div>
+</div>
+</div>
+
+</section>
+</div>
+<div id="ajuda">← → canvia de diapositiva · N notes · F pantalla completa</div>
+<div id="notes" hidden></div>
+<div id="ui"><button id="prev" aria-label="Anterior">‹ Anterior</button><span class="pos" id="num">1 / 20</span><button id="next" aria-label="Següent">Següent ›</button><button id="nbtn">Notes</button><button id="fbtn">Pantalla completa</button></div>
+<script>
+const N = 20, NOTES = ["Hola, soc Ali. Avui presento els tres DevChallenges. Passaré ràpid pel portafolis i per la llista de la compra, i dedicaré la major part del temps a l'Elemental Rush, el joc del DevChallenge 3, que és on hi ha la part més important: com l'he fet amb agents d'IA. Els dibuixos són el món que m'agrada: videojocs i programació.", "L'amplada de cada targeta és el temps que hi dedicaré. El DevChallenge 3 s'emporta més de la meitat de la presentació perquè l'enunciat demana explicar com l'he fet amb IA.", "El portafolis el vaig refer amb les dades del meu CV: SMX, DAM, les pràctiques a BEEP Reus i els premis. HTML, CSS i JavaScript sense frameworks. Té mode clar i fosc i s'adapta al mòbil. Està publicat a GitHub Pages perquè el professorat el pugui obrir amb un enllaç.", "L'enunciat demanava que filtrar fos còmode. Per això hi ha tres maneres de filtrar que es poden combinar, un comptador que diu quants projectes surten i, si no en surt cap, un botó per treure els filtres. També és accessible: es pot fer tot amb el teclat i el lector de pantalla anuncia els resultats.", "Requisits de l'enunciat: llista personal però compartible, diverses llistes per usuari com un workspace de Notion, categories i productes editables per tothom, marcar com a completat sense esborrar i nom obligatori. A la captura es veu la llista Sopar d'Amics, creada per l'Anna i compartida amb mi.", "L'enunciat demanava almenys un extra. N'hi ha tres: classificació automàtica per paraules clau en català, castellà i anglès; un catàleg de productes habituals amb icones; i etiquetes per supermercat, que després serveixen per filtrar la llista.", "La pantalla sempre llegeix de Room, la base de dades local, així que l'app funciona encara que no hi hagi connexió. Si s'hi afegeix el fitxer de configuració de Firebase, cada canvi també puja a Firestore i arriba als altres mòbils en temps real. Per provar la compartició en un sol mòbil hi ha tres perfils.", "Aquí tens el vídeo complet de l'aplicació, amb veu. Si vas just de temps, reprodueix-lo fins al minut i mig (llistes, marcar com a comprat i classificació automàtica) i para'l; si en sobra, deixa'l córrer sencer: al final surt com un altre usuari s'uneix amb el codi i edita la mateixa llista. El vídeo també és al repositori de GitHub, a la carpeta video.", "I ara el plat fort. L'Elemental Rush és un joc de plataformes per a 2 a 4 jugadors on cadascú és un element i ha de recollir les gemmes del seu color en un mapa que es genera a l'atzar. L'important d'aquest repte no és només el joc: és com l'he fet amb IA.", "Per què aquest joc? Primer, per nostàlgia: de petit jugava als jocs de foc i aigua dels portals com Friv amb els amics, al mateix ordinador. Segon, perquè encaixa perfecte amb l'enunciat: diversos jugadors, un mapa aleatori i un objectiu de recollir coses. Tercer, s'entén en cinc segons. I quart, volia posar a prova la IA amb una cosa difícil: física i xarxa en temps real. Això sí: els personatges i els gràfics són originals, no he copiat cap joc. [Si vols, afegeix aquí un record teu personal.]", "Una guia ràpida de com es juga. Un jugador crea la sala i passa a ser el màster. Els altres entren des del seu ordinador amb el codi de 4 lletres. El màster tria quantes gemmes calen, el temps i la dificultat, i comença. Cada element recull les seves gemmes i ha d'evitar el verí i les punxes, que maten tothom i fan perdre dues gemmes. Guanya qui arriba primer a l'objectiu, o qui en té més quan s'acaba el temps. Si no tens xarxa, el mode local deixa jugar dos al mateix teclat.", "Una partida de veritat gravada amb dos navegadors, com si fossin dos ordinadors. A l'esquerra el jugador u, que crea la sala; a la dreta el jugador dos, que entra amb el codi. Es veu el compte enrere, la partida i com el servidor decideix el guanyador. Si algú vol provar-ho, l'adreça és elemental-rush.onrender.com.", "Només dues llibreries npm: Express i Socket.IO. Express serveix la web i l'API REST que demanava l'enunciat. Socket.IO és la capa de WebSockets: és el que permet la comunicació asíncrona entre jugadors. Els gràfics no porten cap llibreria ni imatge: tot es dibuixa amb Canvas 2D. L'avantatge de triar JavaScript a tot arreu és que la lògica del mapa i de la partida és exactament el mateix fitxer al servidor, que mana, i al navegador, per al mode local. L'agent d'IA em va proposar aquestes tecnologies i jo vaig investigar per què eren una bona opció.", "L'arquitectura: un servidor Node.js amb Express i Socket.IO. Els jugadors només envien les tecles que premen; el servidor mou els personatges, detecta les col·lisions i decideix qui guanya, 60 vegades per segon, i envia l'estat 30 vegades per segon. Així tots veuen el mateix i ningú pot fer trampes. El client interpola per suavitzar el moviment. L'endpoint que demanava l'enunciat és GET /api/sales/codi, que retorna el marcador i el guanyador, i les partides es guarden en un JSON.", "Eines: Claude Code, l'agent de l'app d'escriptori de Claude, amb el model Opus. Feia de programador: planificava, escrivia el codi, l'executava i el provava al seu navegador integrat obrint dues pestanyes, com si fossin dos jugadors. Jo feia de director: decidia què volia i revisava el resultat. El primer prompt tenia tres claus: una imatge de referència, l'enunciat sencer enganxat i un resultat final concret. Tot sota Git per poder fer rollback.", "No ho vaig demanar tot de cop. Primer un producte mínim viable en xarxa. Després, com que per provar-lo calien dos ordinadors, vaig demanar un mode local al mateix teclat i millorar gràfics i mapes. Tercer, dos elements més per a 4 jugadors i nivells de dificultat. I finalment el document tècnic. Cada pas, un commit de Git. Clica per anar mostrant cada versió.", "Els primers resultats no van ser perfectes. Quatre exemples. El més interessant és el de la dificultat: la IA va generar 200 mapes per nivell i va veure que el nivell extrem quasi no tenia més trampes que el normal, perquè no hi cabien. Ho va detectar mesurant, no jugant. Jo també vaig haver de reformular prompts quan una cosa no era com la volia.", "Quan la IA em proposava una tecnologia, la investigava: per què WebSockets i no peticions HTTP normals, què vol dir que el servidor sigui autoritatiu, per què s'interpola. Altres parts, com el generador de mapes o el dibuix amb Canvas, les vaig acceptar i provar jugant. Conclusió: la IA és molt ràpida i fins i tot es prova a si mateixa, però el criteri i les correccions els havia de posar jo. [Ajusta aquesta diapositiva amb la teva experiència real.]", "Aquesta és la diapositiva per al professorat. El portafolis està a GitHub Pages; la llista de la compra es descarrega com a APK de la secció Releases de GitHub; i el joc corre en línia al servei gratuït de Render. El QR obre el joc directament des del mòbil. Si el joc triga a carregar és perquè el pla gratuït adorm el servidor després de 15 minuts sense visites: s'obre l'adreça abans de començar i en un minut està llest. El codi de tots tres reptes és als repositoris de GitHub indicats.", "Gràcies. Si hi ha temps, fem una partida en directe: obro el servidor, vosaltres entreu a l'adreça amb el codi de la sala i juguem. Tot el codi, l'APK i els vídeos són a GitHub. Preguntes?"], TITLES = ["Tres reptes, un camí", "10 minuts, tres reptes", "Un CV que es pot explorar", "Trobar un projecte en dos clics", "Una llista, diverses persones", "Tres extres per a la nota màxima", "Funciona sense internet i se sincronitza", "CompraLista en acció", "dc3-portada", "Vaig triar un joc amb el qual vaig créixer", "Una partida en 5 passos", "Una partida real, dos ordinadors", "Només dues llibreries", "Un servidor que mana, jugadors que només envien tecles", "L'agent programava, jo dirigia", "Quatre prompts, quatre versions", "Errors i com es van arreglar", "Investigar, no només copiar", "On trobar cada repte", "Juguem una partida?"];
+const deck = document.getElementById('deck'); const secs = [...deck.querySelectorAll('section')];
+const num = document.getElementById('num'), notes = document.getElementById('notes');
+let cur = 0, veureNotes = false;
+function escala(){ const s = Math.min(innerWidth/1920, innerHeight/1080); document.documentElement.style.setProperty('--s', s); }
+function mostra(i){
+  cur = Math.max(0, Math.min(N-1, i));
+  document.querySelectorAll('video').forEach(v => v.pause());
+  secs.forEach((s,k) => { s.classList.toggle('activa', k===cur); if (k===cur) s.querySelectorAll('.fragment').forEach(f => f.classList.remove('visible')); });
+  num.textContent = (cur+1) + ' / ' + N; document.title = TITLES[cur] + ' · DevChallenges';
+  notes.textContent = NOTES[cur] || ''; notes.hidden = !veureNotes;
+  history.replaceState(null, '', '#' + (cur+1));
+}
+function seguent(){ const f = secs[cur].querySelector('.fragment:not(.visible)'); if (f) { f.classList.add('visible'); return; } mostra(cur+1); }
+function anterior(){ mostra(cur-1); }
+addEventListener('keydown', e => {
+  if (e.target && /VIDEO|INPUT/.test(e.target.tagName) && (e.key===' ' || e.key.startsWith('Arrow'))) { if (e.key===' ' || e.key==='ArrowUp' || e.key==='ArrowDown') return; }
+  if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); seguent(); }
+  else if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); anterior(); }
+  else if (e.key==='Home') mostra(0); else if (e.key==='End') mostra(N-1);
+  else if (e.key==='n' || e.key==='N') { veureNotes = !veureNotes; notes.hidden = !veureNotes; }
+  else if (e.key==='f' || e.key==='F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+document.getElementById('prev').onclick = anterior; document.getElementById('next').onclick = seguent;
+document.getElementById('nbtn').onclick = () => { veureNotes = !veureNotes; notes.hidden = !veureNotes; };
+document.getElementById('fbtn').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); };
+let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+addEventListener('touchend', e => { if (tx===null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60) (dx < 0 ? seguent() : anterior()); }, {passive:true});
+addEventListener('resize', escala); escala();
+mostra((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body></html>
